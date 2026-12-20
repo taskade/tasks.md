@@ -2,6 +2,8 @@
 
 Version 1.0 draft. Status: shipped behavior. The reference implementation seeds the Requirements section with its `States:` line since September 2026.
 
+Canonical text: https://github.com/taskade/tasks.md/blob/main/SPEC.md. Raw text for an agent to fetch: https://raw.githubusercontent.com/taskade/tasks.md/main/SPEC.md.
+
 ## TL;DR (non-normative)
 
 - One `TASKS.md` per body of work, at the repository root. Nobody renames it, deletes it or makes a second one.
@@ -14,6 +16,37 @@ Version 1.0 draft. Status: shipped behavior. The reference implementation seeds 
 - A `Done` entry is a `YYYY-MM-DD HH:mm UTC - title` line with `What changed`, `Where it lives` and `Next` bullets.
 - `Knowledge` holds one lasting fact per bullet. Update a bullet instead of adding a second one.
 - No credential value goes anywhere in the file.
+
+### Minimal example (non-normative)
+
+```markdown
+# TASKS.md
+
+## Requirements [2/3]
+
+  States: OPEN | BUILT(!evidence) DEFAULTED(@the default you chose) DECLARED(@what only the user can supply)
+  - Contact form files an inquiry: BUILT - sent a test message from /contact, a new row appeared in Inquiries - closed 2026-08-20 14:09 UTC
+  - Email me on each new inquiry: DEFAULTED - @alerts go to your account address for now - closed 2026-08-20 14:12 UTC
+  - Monthly gallery refresh: OPEN
+
+## Done
+
+2026-08-20 14:12 UTC - Contact form and alert shipped
+  - What changed: added pages/Contact.tsx, the Inquiries table and the job "New inquiry alert".
+  - Where it lives: commit 3f2c1a9. The alert job reads the Email field of Inquiries.
+  - Next: build the monthly gallery refresh.
+
+## Knowledge
+
+2026-08-20 14:09 UTC - Data decisions
+  - Inquiries.email is an email field, so the alert job can read it as an address.
+```
+
+This is the example of the README. The directory `EXAMPLES/` holds three complete ledgers.
+
+### How an agent uses this (non-normative)
+
+An agent reads this file, then keeps the ledger with the procedure of the skill: https://raw.githubusercontent.com/taskade/tasks.md/main/skills/tasks-md/SKILL.md. The seed file is https://raw.githubusercontent.com/taskade/tasks.md/main/skills/tasks-md/assets/TASKS.md.template. Section 9 gives the order in which the agent reads the file when work resumes.
 
 The sections below are the normative text.
 

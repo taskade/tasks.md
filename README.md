@@ -13,6 +13,11 @@
   <a href="./REFERENCE.md">Reference implementation</a>
 </p>
 
+<p align="center">
+  <sub>Version 1.0 draft · <a href="https://raw.githubusercontent.com/taskade/tasks.md/main/SPEC.md">Raw spec for an agent to fetch</a> · <a href="#how-an-agent-uses-this">How an agent uses this</a></sub><br>
+  <sub>From <a href="https://www.taskade.com">Taskade</a>, and the format does not need Taskade. To try Taskade, tell your agent: <code>Set up Taskade for me. Read and follow https://www.taskade.com/SKILL.md</code> · <a href="#taskade">MCP server, skills and docs</a></sub>
+</p>
+
 **TASKS.md is an open Markdown format for the build ledger that a coding agent keeps: what was asked, what was decided, and what was built, with evidence.**
 
 ```markdown
@@ -55,6 +60,26 @@ curl -fsSL https://raw.githubusercontent.com/taskade/tasks.md/main/skills/tasks-
 ```
 
 If your agent does not load skills, add one line to your `AGENTS.md`: `Keep the build ledger in TASKS.md. The format is at https://github.com/taskade/tasks.md`
+
+## How an agent uses this
+
+An agent needs no install. It fetches plain text. Each URL follows the `main` branch.
+
+| What | URL |
+|---|---|
+| The spec, version 1.0 draft | `https://raw.githubusercontent.com/taskade/tasks.md/main/SPEC.md` |
+| The skill, with the procedure step by step | `https://raw.githubusercontent.com/taskade/tasks.md/main/skills/tasks-md/SKILL.md` |
+| The seed file | `https://raw.githubusercontent.com/taskade/tasks.md/main/skills/tasks-md/assets/TASKS.md.template` |
+
+Then the agent keeps one `TASKS.md` at the root of the repository:
+
+1. Open `TASKS.md` before you plan. If it does not exist, create it once from the seed file.
+2. During planning, before you build, write one `OPEN` bullet under `Requirements` for each clause of the request. For a new build, that is after the first plan exists. A small edit changes only the log, so it skips this step.
+3. Move a clause out of `OPEN` only when you hold the evidence. Mark it `BUILT`, `DEFAULTED` or `DECLARED`, write the evidence or the sentence on the bullet, add the closed stamp, and count `[n/N]` again from the bullets.
+4. Add a `Done` entry after each milestone and each edit. Write each lasting fact as a `Knowledge` bullet.
+5. When work resumes, read `Destination`, the `OPEN` clauses, `Open decisions`, the newest `Done` entry, and then only the `Knowledge` bullets that the work touches. Continue from the newest `Next` bullet, unless the latest message of the requester asks for something else.
+
+[SPEC.md](./SPEC.md) is the normative text for each step: sections 2, 4, 5, 6, 7 and 9.
 
 ## Three files, three questions
 
@@ -138,6 +163,7 @@ Does your tool or project read or write TASKS.md? Open a pull request that adds 
 | [REFERENCE.md](./REFERENCE.md) | One implementation: a ledger as a tree, many views, live agent knowledge. |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | How to propose a change. |
 | [GOVERNANCE.md](./GOVERNANCE.md) | Who maintains the spec, and how a second maintainer joins. |
+| [AGENTS.md](./AGENTS.md) | Instructions for an agent that edits this repository. |
 
 ## FAQ
 
@@ -167,6 +193,8 @@ Apache-2.0. See [LICENSE](./LICENSE).
 ## Taskade
 
 TASKS.md comes from [Taskade](https://www.taskade.com). The format does not need Taskade.
+
+To try Taskade, tell your agent: `Set up Taskade for me. Read and follow https://www.taskade.com/SKILL.md`. Or add the hosted MCP server `https://www.taskade.com/mcp` to your agent and sign in. It works on every Taskade plan, Free included. To install the Taskade skills, run `npx skills add taskade/skills`. The API references are [REST API v1](https://www.taskade.com/api/documentation/v1) and [Action API v2](https://www.taskade.com/api/documentation/v2).
 
 [Build an app from a prompt](https://www.taskade.com/create) · [Taskade App Factory](https://www.taskade.com/apps) · [Agent skills](https://github.com/taskade/skills) · [MCP server](https://github.com/taskade/mcp) · [Awesome Vibe Coding](https://github.com/taskade/awesome-vibe-coding) · [Docs](https://www.taskade.com/docs)
 
