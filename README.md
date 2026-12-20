@@ -169,3 +169,5 @@ Apache-2.0. See [LICENSE](./LICENSE).
 TASKS.md comes from [Taskade](https://www.taskade.com). The format does not need Taskade.
 
 [Build an app from a prompt](https://www.taskade.com/create) · [Taskade App Factory](https://www.taskade.com/apps) · [Agent skills](https://github.com/taskade/skills) · [MCP server](https://github.com/taskade/mcp) · [Awesome Vibe Coding](https://github.com/taskade/awesome-vibe-coding) · [Docs](https://www.taskade.com/docs)
+
+Documentation: [docs.taskade.com](https://docs.taskade.com) (open source at [taskade/docs](https://github.com/taskade/docs))
