@@ -74,7 +74,7 @@ An agent needs no install. It fetches plain text. Each URL follows the `main` br
 Then the agent keeps one `TASKS.md` at the root of the repository:
 
 1. Open `TASKS.md` before you plan. If it does not exist, create it once from the seed file.
-2. Write one `OPEN` bullet under `Requirements` for each clause of the request, before you build.
+2. During planning, before you build, write one `OPEN` bullet under `Requirements` for each clause of the request. For a new build, that is after the first plan exists. A small edit changes only the log, so it skips this step.
 3. Move a clause out of `OPEN` only when you hold the evidence. Mark it `BUILT`, `DEFAULTED` or `DECLARED`, write the evidence or the sentence on the bullet, add the closed stamp, and count `[n/N]` again from the bullets.
 4. Add a `Done` entry after each milestone and each edit. Write each lasting fact as a `Knowledge` bullet.
 5. When work resumes, read `Destination`, the `OPEN` clauses, `Open decisions`, the newest `Done` entry, and then only the `Knowledge` bullets that the work touches. Continue from the newest `Next` bullet, unless the latest message of the requester asks for something else.
