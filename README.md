@@ -15,10 +15,17 @@
 
 <p align="center">
   <sub>Version 1.0 draft · <a href="https://raw.githubusercontent.com/taskade/tasks.md/main/SPEC.md">Raw spec for an agent to fetch</a> · <a href="#how-an-agent-uses-this">How an agent uses this</a></sub><br>
-  <sub>From <a href="https://www.taskade.com">Taskade</a>, and the format does not need Taskade. To try Taskade, tell your agent: <code>Set up Taskade for me. Read and follow https://www.taskade.com/SKILL.md</code> · <a href="#taskade">MCP server, skills and docs</a></sub>
+  <sub>From <a href="https://www.taskade.com">Taskade</a>, and the format does not need Taskade. To try Taskade, tell your agent: <code>Set up Taskade for me. Read and follow https://www.taskade.com/SKILL.md</code> · <a href="#taskade">MCP server, skills and docs</a></sub><br>
+  <sub>A task queue with the same file name is a separate project, <a href="https://github.com/tasksmd/tasks.md">tasksmd/tasks.md</a> · <a href="#how-tasksmd-relates-to-other-agent-files">How the two relate</a></sub>
 </p>
 
 **TASKS.md is an open Markdown format for the build ledger that a coding agent keeps: what was asked, what was decided, and what was built, with evidence.**
+
+```
+npx skills add taskade/tasks.md
+```
+
+Start with that one command. It installs the skill, and your agent keeps the ledger from then on. To start without the skill, [copy the template](#add-it-to-your-repository). The rules are in [SPEC.md](./SPEC.md). A ledger looks like this:
 
 ```markdown
 # TASKS.md
@@ -81,15 +88,24 @@ Then the agent keeps one `TASKS.md` at the root of the repository:
 
 [SPEC.md](./SPEC.md) is the normative text for each step: sections 2, 4, 5, 6, 7 and 9.
 
-## Three files, three questions
+## How TASKS.md relates to other agent files
 
-| File | The question it answers | What it holds |
-|---|---|---|
-| [AGENTS.md](https://github.com/agentsmd/agents.md) | How do I work in this repository? | Instructions for coding agents: setup, build and test commands, code style, pull request rules. |
-| [DESIGN.md](https://github.com/google-labs-code/design.md) | How must the product look? | A visual identity for coding agents: design tokens, and prose that explains how to apply them. |
-| TASKS.md | What was asked, what was decided, what was built, and how do we know? | A ledger: each clause of the request, the decisions and exclusions, the evidence, and the lessons. |
+<a id="three-files-three-questions"></a>
 
-The first two files tell an agent what to do. TASKS.md records what the agent did. Each file answers a different question, so a repository can hold all three.
+| File | The question it answers | What it holds | Who writes it | When it changes |
+|---|---|---|---|---|
+| [AGENTS.md](https://github.com/agentsmd/agents.md) | How do I work in this repository? | Instructions for coding agents: setup, build and test commands, code style, pull request rules. | The maintainers of the repository. | When the setup, the commands or the conventions change. |
+| [SKILL.md](https://agentskills.io) | How do I do this one kind of task? | One skill: a name, a description that says when to use it, and the steps. Scripts and reference files can come with it. | The author of the skill. | When the author changes the procedure. |
+| A rules file of one agent tool | Which rules does this tool always apply? | Standing instructions that one tool loads for itself. | The person or team that uses the tool. | When a preference or a convention changes. |
+| [DESIGN.md](https://github.com/google-labs-code/design.md) | How must the product look? | A visual identity for coding agents: design tokens, and prose that explains how to apply them. | The owners of the design. | When the design changes. |
+| TASKS.md of [tasksmd/tasks.md](https://github.com/tasksmd/tasks.md), a task queue | What do I work on next? | The tasks that wait, under the priority headings `P0` to `P3`. | People and agents. | When a task is added, claimed or finished. A finished task leaves the file. |
+| TASKS.md of this repository, a build ledger | What was asked, what was decided, what was built, and how do we know? | A ledger: each clause of the request, the decisions and exclusions, the evidence, and the lessons. | The agent that does the work. | During the work: when the agent files the clauses, when a clause settles, and after each milestone or edit. A settled clause stays, with its evidence. |
+
+The first four files tell an agent how to do the work. A task queue tells it what to work on next. The build ledger records what the agent did, with the proof. Each file answers a different question.
+
+Two formats use the file name `TASKS.md`. [tasksmd/tasks.md](https://github.com/tasksmd/tasks.md) is a separate project, with its own authors, spec and tools. It defines a task queue: the work that waits, in priority order. This repository, `taskade/tasks.md`, defines a build ledger: every clause of one request, with its state and its evidence. The two formats do different jobs, and neither replaces the other.
+
+A project can use both: a queue for the work that comes next, and a ledger for the work that an agent builds. One limit applies. Both formats put their file at the repository root with the name `TASKS.md`, so a repository keeps only one of them at that path. The queue format can also keep its queue in an issue tracker, and then its spec keeps no tasks in the root `TASKS.md` ([Task backends](https://github.com/tasksmd/tasks.md/blob/main/spec.md#task-backends)). The tools of the two projects are not tested together here.
 
 ## Why a ledger
 
@@ -176,6 +192,9 @@ Any agent that can read and write a file in the repository. The skill uses the [
 **Is it a TODO file?**
 No. A TODO file is a queue, and an item leaves it when it is finished. TASKS.md keeps every clause for the whole build and writes the evidence beside it.
 
+**Is it the same as `tasksmd/tasks.md`?**
+No. That is a separate project with the same file name, and it defines a task queue. This one defines a build ledger. [How TASKS.md relates to other agent files](#how-tasksmd-relates-to-other-agent-files) compares the two.
+
 **Is the git log not enough?**
 The git log records what changed. It does not record what was asked, what was left out, or what the agent checked before it called a clause finished. Keep both.
 
@@ -185,6 +204,11 @@ The git log records what changed. It does not record what was asked, what was le
 - [DESIGN.md](https://github.com/google-labs-code/design.md): a visual identity for coding agents.
 - [llms.txt](https://llmstxt.org): what a website wants a language model to read.
 - [Agent Skills](https://agentskills.io): the format that the TASKS.md skill uses.
+- [tasksmd/tasks.md](https://github.com/tasksmd/tasks.md): a task queue for coding agents, in a file with the same name. A separate project.
+
+## Link or cite this format
+
+Use the name `taskade/tasks.md` and the URL `https://github.com/taskade/tasks.md`. The name tells this build ledger apart from other formats with the same file name. For a fixed copy of the text, link a [release](https://github.com/taskade/tasks.md/releases).
 
 ## License
 
