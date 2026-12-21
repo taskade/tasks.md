@@ -105,7 +105,7 @@ The first four files tell an agent how to do the work. A task queue tells it wha
 
 Two formats use the file name `TASKS.md`. [tasksmd/tasks.md](https://github.com/tasksmd/tasks.md) is a separate project, with its own authors, spec and tools. It defines a task queue: the work that waits, in priority order. This repository, `taskade/tasks.md`, defines a build ledger: every clause of one request, with its state and its evidence. The two formats do different jobs, and neither replaces the other.
 
-A project can use both: a queue for the work that comes next, and a ledger for the work that an agent builds. One limit applies. Both formats put their file at the repository root with the name `TASKS.md`, so a repository keeps only one of them at that path. The queue format can also keep its queue in an issue tracker, and then its spec keeps no tasks in the root `TASKS.md` ([Task backends](https://github.com/tasksmd/tasks.md/blob/main/spec.md#task-backends)). The tools of the two projects are not tested together here.
+A project can use both: a queue for the work that comes next, and a ledger for the work that an agent builds. One limit applies. This format puts its file at the repository root with the name `TASKS.md`. The queue format uses the same name and, by default, the same place. It can also add `TASKS.md` files in subdirectories. So a repository keeps only one of the two at the root path. The queue format can also keep its queue in an issue tracker, and then its spec keeps no tasks in the root `TASKS.md` ([Task backends](https://github.com/tasksmd/tasks.md/blob/main/spec.md#task-backends)). The tools of the two projects are not tested together here.
 
 ## Why a ledger
 
