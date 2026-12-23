@@ -218,8 +218,8 @@ Apache-2.0. See [LICENSE](./LICENSE).
 
 TASKS.md comes from [Taskade](https://www.taskade.com). The format does not need Taskade.
 
-To try Taskade, tell your agent: `Set up Taskade for me. Read and follow https://www.taskade.com/SKILL.md`. Or add the hosted MCP server `https://www.taskade.com/mcp` to your agent and sign in. It works on every Taskade plan, Free included. To install the Taskade skills, run `npx skills add taskade/skills`. The API references are [REST API v1](https://www.taskade.com/api/documentation/v1) and [Action API v2](https://www.taskade.com/api/documentation/v2).
+To try Taskade, tell your agent: `Set up Taskade for me. Read and follow https://www.taskade.com/SKILL.md`. Or add the hosted MCP server `https://www.taskade.com/mcp` to your agent and sign in. It works on every Taskade plan, Free included. From a terminal, `npx @taskade/cli plug` ([taskade/cli](https://github.com/taskade/cli)) lists your AI clients and the command to connect each one. To install the Taskade skills, run `npx skills add taskade/skills`. The API references are [REST API v1](https://www.taskade.com/api/documentation/v1) and [Action API v2](https://www.taskade.com/api/documentation/v2).
 
-[Build an app from a prompt](https://www.taskade.com/create) · [Taskade App Factory](https://www.taskade.com/apps) · [Agent skills](https://github.com/taskade/skills) · [MCP server](https://github.com/taskade/mcp) · [Awesome Vibe Coding](https://github.com/taskade/awesome-vibe-coding) · [Docs](https://www.taskade.com/docs)
+[Build an app from a prompt](https://www.taskade.com/create) · [Taskade App Factory](https://www.taskade.com/apps) · [Agent skills](https://github.com/taskade/skills) · [MCP server](https://github.com/taskade/mcp) · [CLI](https://github.com/taskade/cli) · [App kit template](https://github.com/taskade/app-kit-template) · [Awesome Vibe Coding](https://github.com/taskade/awesome-vibe-coding) · [Docs](https://www.taskade.com/docs)
 
 Documentation: [docs.taskade.com](https://docs.taskade.com) (open source at [taskade/docs](https://github.com/taskade/docs))
