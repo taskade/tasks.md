@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "TASKS.md",
+  "description": "Open Markdown format for the build ledger that a coding agent keeps in the file TASKS.md: what was asked, what was decided, and what was built, with evidence.",
+  "excludeFolders": ["assets"],
+  "excludeFiles": ["CONTRIBUTING.md", "GOVERNANCE.md", "AGENTS.md", "LICENSE"],
+  "rules": [
+    "Keep one TASKS.md at the root of the repository, with up to six sections in this order: Destination, Open decisions, Out of scope, Requirements, Done, Knowledge.",
+    "Each clause under Requirements starts as OPEN and ends as BUILT, DEFAULTED or DECLARED, with the evidence or the sentence on the bullet and a closed stamp.",
+    "BUILT needs evidence: the artifact for a thing that exists, the observed outcome for a thing that happens. Intent is never evidence.",
+    "Write no credential value in the file.",
+    "This format is a build ledger. tasksmd/tasks.md is a separate project with the same file name, and its format is a task queue."
+  ]
+}
